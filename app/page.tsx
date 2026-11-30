@@ -16,6 +16,7 @@ import {
   Leaf,
   MapPin,
   PartyPopper,
+  Phone,
   Send,
   Sparkles,
   Star,
@@ -34,6 +35,11 @@ import { lunch } from "@/libs/lunch";
 import { clients } from "@/libs/clients";
 import MotionToggle from "@/components/MotionToggle";
 import MapEmbed from "@/components/MapEmbed";
+import { isChristmas, isSilvesterPromo } from "@/libs/season";
+import Snowfall from "@/components/christmas/Snowfall";
+import { Bauble, FirSprig, GildedStar } from "@/components/christmas/Motifs";
+import { FairyLights, HangingBaubles } from "@/components/christmas/Decor";
+import FestiveCollage from "@/components/christmas/FestiveCollage";
 
 import heroA from "@/app/images/hero-lachsplatte.jpg";
 import heroB from "@/app/images/hero-forellenplatte.jpg";
@@ -58,10 +64,12 @@ import g5 from "@/app/images/1719173020853.jpg";
 import g6 from "@/app/images/1719173021654.jpg";
 
 export default function Home() {
+  const xmas = isChristmas();
   return (
     <main>
       <Hero />
       <OccasionMarquee />
+      {xmas && <Festive />}
       <Lunch />
       <About />
       <Clients />
@@ -81,9 +89,14 @@ export default function Home() {
 /* ------------------------------------------------------------------ */
 
 function Hero() {
+  const xmas = isChristmas();
   // Each slide shows for 7s; keep in sync with "hero-fade" in tailwind.config.ts.
   // Gold-tray shots (A, F, C) alternate with the others.
-  const slides = [heroA, heroD, heroF, heroE, heroC, heroB];
+  // In season the candle-lit dessert is the first slide to fade in (slot 0
+  // is the static base layer) and the mushrooms go last.
+  const slides = xmas
+    ? [heroA, heroF, heroC, heroE, heroB, heroD]
+    : [heroA, heroD, heroF, heroE, heroC, heroB];
   return (
     <section className="relative isolate flex min-h-[100svh] items-end overflow-hidden bg-olive-950 text-white">
       {/* First slide is a static base layer, so the hero never goes blank
@@ -112,10 +125,39 @@ function Hero() {
       ))}
       <div className="absolute inset-0 -z-10 bg-gradient-to-t from-olive-950 via-olive-950/55 to-black/30" />
       <div className="absolute inset-0 -z-10 bg-gradient-to-r from-olive-950/70 to-transparent" />
+      {/* Later in DOM than the gradients, so flakes sit above photo + scrim
+          but below the text (which is un-z-indexed, i.e. above -z-10). */}
+      {xmas && <Snowfall className="-z-10" />}
+      {xmas && (
+        <>
+          {/* Fairy lights hung just below the fixed header. */}
+          <FairyLights swags={3} sag={18} className="top-20 md:hidden" />
+          <FairyLights swags={6} sag={26} className="top-20 hidden md:block" />
+          {/* Baubles over the photo side, clear of the text column. */}
+          <HangingBaubles
+            idPrefix="hero-bauble"
+            className="right-[4%] top-20 hidden w-[30%] md:block lg:w-[26%]"
+            items={[
+              { x: 8, thread: 70, size: 34, tone: "berry", band: true },
+              { x: 30, thread: 150, size: 50, tone: "gold" },
+              { x: 52, thread: 40, size: 30, tone: "pine", band: true },
+              { x: 72, thread: 110, size: 42, tone: "berry" },
+              { x: 92, thread: 60, size: 28, tone: "gold" },
+            ]}
+          />
+        </>
+      )}
 
       <MotionToggle className="absolute bottom-4 right-4 z-10 sm:bottom-6 sm:right-6" />
       <div className="container-x pb-16 pt-32 sm:pb-16">
         <ul className="mb-6 flex animate-fade-up flex-col items-start gap-2.5">
+          {xmas && (
+            <li>
+              <NewBadge href="#weihnachtsfeier" label="Weihnachten" tone="berry">
+                Weihnachtsfeier mit Ihrem Team planen
+              </NewBadge>
+            </li>
+          )}
           <li>
             <NewBadge href="#mittagstisch">
               Mittagstisch für {lunch.minGuests}–{lunch.maxGuests} Personen
@@ -146,7 +188,14 @@ function Hero() {
             style={{ animationDelay: "100ms" }}
           >
             Feste, die man{" "}
-            <em className="font-normal italic text-gold-light">schmeckt</em>.
+            <em className="font-normal italic text-gold-light">schmeckt</em>
+            {xmas && (
+              <GildedStar
+                size={26}
+                className="ml-1 inline-block -translate-y-5 animate-twinkle text-gold sm:-translate-y-8"
+              />
+            )}
+            .
           </span>
         </h1>
         <p
@@ -195,17 +244,27 @@ function Hero() {
 function NewBadge({
   href,
   children,
+  label = "Neu",
+  tone = "gold",
 }: {
   href: string;
   children: React.ReactNode;
+  label?: string;
+  tone?: "gold" | "berry";
 }) {
   return (
     <Link
       href={href}
       className="inline-flex items-center gap-3 rounded-full border border-gold/40 bg-olive-950/60 py-1.5 pl-1.5 pr-4 text-sm text-white/90 backdrop-blur transition hover:border-gold hover:text-white"
     >
-      <span className="rounded-full bg-gold px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-olive-950">
-        Neu
+      <span
+        className={
+          tone === "berry"
+            ? "rounded-full bg-berry px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-white"
+            : "rounded-full bg-gold px-2.5 py-1 text-xs font-bold uppercase tracking-wider text-olive-950"
+        }
+      >
+        {label}
       </span>
       <span>{children}</span>
       <ArrowRight size={14} className="shrink-0" aria-hidden />
@@ -214,20 +273,38 @@ function NewBadge({
 }
 
 function OccasionMarquee() {
-  const items = [
-    "Hochzeiten",
-    "Firmenfeiern",
-    "Geburtstage",
-    "Konfirmationen",
-    "Kommunionen",
-    "Taufen",
-    "Jubiläen",
-    "Messen",
-    "Richtfeste",
-    "Vereinsfeste",
-    "Stehempfänge",
-    "Abschlussfeiern",
-  ];
+  const xmas = isChristmas();
+  // Always 12 items: the reduced-motion grid in globals.css needs whole rows
+  // of 2/3/4/6. In season two less-seasonal ones make room.
+  const items = xmas
+    ? [
+        "Weihnachtsfeiern",
+        "Silvester",
+        "Hochzeiten",
+        "Firmenfeiern",
+        "Geburtstage",
+        "Konfirmationen",
+        "Kommunionen",
+        "Taufen",
+        "Jubiläen",
+        "Vereinsfeste",
+        "Stehempfänge",
+        "Abschlussfeiern",
+      ]
+    : [
+        "Hochzeiten",
+        "Firmenfeiern",
+        "Geburtstage",
+        "Konfirmationen",
+        "Kommunionen",
+        "Taufen",
+        "Jubiläen",
+        "Messen",
+        "Richtfeste",
+        "Vereinsfeste",
+        "Stehempfänge",
+        "Abschlussfeiern",
+      ];
   const row = (hidden: boolean) => (
     <ul className="marquee-row flex shrink-0 items-center" aria-hidden={hidden}>
       {items.map((item) => (
@@ -236,18 +313,137 @@ function OccasionMarquee() {
           className="flex items-center gap-8 pr-8 font-display text-2xl italic text-cream/90 sm:text-3xl"
         >
           {item}
-          <Sparkles size={16} className="text-gold" aria-hidden />
+          {xmas ? (
+            <GildedStar size={16} className="text-gold" />
+          ) : (
+            <Sparkles size={16} className="text-gold" aria-hidden />
+          )}
         </li>
       ))}
     </ul>
   );
   return (
-    <div className="group overflow-hidden border-y border-white/5 bg-olive-900 py-5">
+    <div
+      className={
+        xmas
+          ? "group overflow-hidden border-y border-gold/25 bg-berry-dark py-5"
+          : "group overflow-hidden border-y border-white/5 bg-olive-900 py-5"
+      }
+    >
       <div className="marquee-track flex w-max animate-marquee group-hover:[animation-play-state:paused]">
         {row(false)}
         {row(true)}
       </div>
     </div>
+  );
+}
+
+/**
+ * The one seasonal section: Christmas parties and, until 31 Dec, New Year's
+ * Eve – side by side as two offers, with a real photo from one of our
+ * Christmas parties.
+ */
+function Festive() {
+  const silvester = isSilvesterPromo();
+  const offers = [
+    {
+      key: "weihnachtsfeier",
+      title: "Weihnachtsfeier",
+      text: "Für Firma, Verein oder Familie: festliche Buffets und Menüs, auf Wunsch mit Front-Cooking – rundum betreut.",
+      href: "/?anfrage=weihnachtsfeier#anfrage",
+    },
+    ...(silvester
+      ? [
+          {
+            key: "silvester",
+            title: `Silvester ${new Date().getFullYear()}`,
+            text: "Ein Jahreswechsel voller Eleganz – mit erlesenen Aromen und unvergesslichen Momenten.",
+            href: "/?anfrage=silvester#anfrage",
+          },
+        ]
+      : []),
+  ];
+  return (
+    <section
+      id="weihnachtsfeier"
+      tabIndex={-1}
+      className="relative scroll-mt-24 overflow-hidden bg-olive-950 py-20 text-cream outline-none focus-visible:ring-0 focus-visible:ring-offset-0 sm:py-28"
+    >
+      {/* Old links to #silvester land here too. */}
+      <span id="silvester" className="absolute top-0" aria-hidden />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute -left-32 -top-32 h-[26rem] w-[26rem] rounded-full bg-gold/10 blur-3xl"
+      />
+      <FairyLights swags={3} sag={18} className="top-0 md:hidden" />
+      <FairyLights swags={7} sag={24} className="top-0 hidden md:block" />
+      <HangingBaubles
+        idPrefix="party-bauble"
+        className="right-[6%] top-0 z-10 hidden w-56 lg:block"
+        items={[
+          // Short threads: they hang in the padding above the photo collage.
+          { x: 15, thread: 30, size: 30, tone: "gold", band: false },
+          { x: 50, thread: 56, size: 38, tone: "berry", band: true },
+          { x: 85, thread: 22, size: 26, tone: "pine", band: true },
+        ]}
+      />
+      <div className="container-x relative grid items-center gap-12 lg:grid-cols-[1.05fr_1fr] lg:gap-16">
+        <div>
+          <FirSprig size={110} className="mb-5 text-gold-light" />
+          <SectionHeading
+            tone="dark"
+            eyebrow={silvester ? "Weihnachten & Silvester" : "Weihnachtsfeier"}
+            title={
+              <>
+                Festlich genießen –{" "}
+                <em className="italic text-gold-light">gemeinsam feiern</em>
+              </>
+            }
+          />
+          <ul
+            className={`mt-8 grid gap-4 ${silvester ? "sm:grid-cols-2" : ""}`}
+          >
+            {offers.map((o) => (
+              <li
+                key={o.key}
+                className="flex flex-col rounded-2xl border border-gold/30 bg-white/[0.04] p-6"
+              >
+                <h3 className="flex items-center gap-2.5 font-display text-2xl text-cream">
+                  <GildedStar size={16} className="shrink-0 text-gold" />
+                  {o.title}
+                </h3>
+                <p className="mt-3 flex-1 leading-relaxed text-cream/75">
+                  {o.text}
+                </p>
+                <Link href={o.href} className="btn-gold mt-6 self-start">
+                  Jetzt anfragen
+                  <span className="sr-only">: {o.title}</span>
+                  <ArrowRight size={16} aria-hidden />
+                </Link>
+              </li>
+            ))}
+          </ul>
+          <div className="mt-7 flex flex-col gap-x-6 gap-y-3 text-sm sm:flex-row sm:flex-wrap sm:items-center">
+            <p className="font-semibold uppercase tracking-[0.16em] text-gold-light">
+              Buchungen ab sofort möglich
+            </p>
+            <a
+              href={site.phoneHref}
+              className="inline-flex items-center gap-2 py-1 font-semibold text-cream underline-offset-4 hover:underline"
+            >
+              <Phone size={15} className="text-gold" aria-hidden />
+              {site.phone}
+            </a>
+          </div>
+          <p className="mt-3 max-w-xl text-sm leading-relaxed text-cream/60">
+            Gerade im Dezember sind beliebte Termine schnell vergeben – fragen
+            Sie am besten früh an.
+          </p>
+        </div>
+
+        <FestiveCollage />
+      </div>
+    </section>
   );
 }
 
@@ -462,7 +658,7 @@ function Pizza() {
     <section
       id="pizza"
       tabIndex={-1}
-      className="relative scroll-mt-24 overflow-hidden bg-olive-900 py-20 text-cream outline-none sm:py-28"
+      className="relative scroll-mt-24 overflow-hidden bg-olive-900 py-20 text-cream outline-none focus-visible:ring-0 focus-visible:ring-offset-0 sm:py-28"
     >
       <div
         aria-hidden
@@ -957,6 +1153,7 @@ function Stars({
 }
 
 function Reviews() {
+  const xmas = isChristmas();
   const rating = googleRating.rating.toLocaleString("de-DE", {
     minimumFractionDigits: 1,
   });
@@ -965,6 +1162,7 @@ function Reviews() {
       <div className="container-x">
         <div className="flex flex-col justify-between gap-10 lg:flex-row lg:items-end">
           <SectionHeading
+            festive={xmas}
             eyebrow="Was unsere Kunden sagen"
             title={
               <>
@@ -1060,6 +1258,7 @@ function Reviews() {
 }
 
 function GalleryTeaser() {
+  const xmas = isChristmas();
   const imgs = [
     { src: g1, cls: "row-span-2" },
     { src: g2, cls: "" },
@@ -1069,7 +1268,13 @@ function GalleryTeaser() {
     { src: g6, cls: "" },
   ];
   return (
-    <section className="bg-olive-950 py-20 text-cream sm:py-28">
+    <section className="relative overflow-hidden bg-olive-950 py-20 text-cream sm:py-28">
+      {xmas && (
+        <Bauble
+          size={26}
+          className="absolute right-6 top-0 origin-top animate-sway text-gold/70 sm:right-16"
+        />
+      )}
       <div className="container-x">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <SectionHeading

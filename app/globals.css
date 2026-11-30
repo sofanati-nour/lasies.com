@@ -181,7 +181,9 @@ html[data-motion="paused"] .marquee-row li {
    (WCAG 2.2.2). The toggle sets data-motion on <html>. */
 html[data-motion="paused"] .animate-marquee,
 html[data-motion="paused"] .animate-hero-fade,
-html[data-motion="paused"] .animate-ken-burns {
+html[data-motion="paused"] .animate-ken-burns,
+html[data-motion="paused"] .animate-twinkle,
+html[data-motion="paused"] .animate-sway {
   animation-play-state: paused !important;
 }
 

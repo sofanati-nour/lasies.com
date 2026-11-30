@@ -2,6 +2,11 @@
 // button labels. Add an entry when you add a photo to public/images/galarie
 // (photos without one fall back to a generic description).
 export const galleryCaptions: Record<string, string> = {
+  "00-weihnachtsfeier-1-buffet-lichter.jpg": "Warmes Buffet bei einer Weihnachtsfeier: Schmorfleisch, Hähnchen, gefüllte Paprika, Bandnudeln und Ofenkartoffeln vor Lichterketten",
+  "00-weihnachtsfeier-2-lichtervorhang.jpg": "Festlich beleuchtete Buffettafeln mit Lichtervorhang bei einer Weihnachtsfeier",
+  "00-weihnachtsfeier-3-chili.jpg": "Chili con Carne, veganes Chili und Reis am Buffet einer Weihnachtsfeier",
+  "00-weihnachtsfeier-4-warmhaltebehaelter.jpg": "Warmhaltebehälter unter Lichterketten am Weihnachtsbuffet",
+  "00-weihnachtsfeier-5-haehnchen-paprika.jpg": "Gegrillte Hähnchenbrust und gefüllte Paprika am Weihnachtsbuffet",
   "00-belegte-baguettes.jpg": "Belegte Baguettes mit Lachs, Salami, Schinken und Käse",
   "00-buffet-tafel.jpg": "Buffettafel mit gebratenen Pilzen, Gemüse und Salaten",
   "00-canapes-lachs-schinken.jpg": "Canapés mit Lachs, Schinken und Käse",

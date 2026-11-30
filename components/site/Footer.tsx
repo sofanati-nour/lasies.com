@@ -4,10 +4,23 @@ import { Instagram, Mail, MapPin, MessageCircle, Phone } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import CookieSettingsButton from "@/components/CookieSettingsButton";
+import { isChristmas } from "@/libs/season";
+import { GildedStar, Snowflake } from "@/components/christmas/Motifs";
 
 export default function Footer() {
+  const festive = isChristmas();
+  const now = new Date();
+  // 1–6 Jan: the new year has already begun; otherwise look ahead to it.
+  const newYearStarted = now.getMonth() === 0;
+  const festYear = newYearStarted ? now.getFullYear() : now.getFullYear() + 1;
   return (
-    <footer className="bg-olive-950 text-cream/75">
+    <footer className="relative overflow-hidden bg-olive-950 text-cream/75">
+      {festive && (
+        <Snowflake
+          size={380}
+          className="pointer-events-none absolute -bottom-20 -right-20 text-gold opacity-[0.05]"
+        />
+      )}
       <div className="container-x grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
         <div className="space-y-5">
           <Image
@@ -94,6 +107,20 @@ export default function Footer() {
             Erzählen Sie uns von Ihrer Veranstaltung – wir erstellen Ihnen gerne
             ein unverbindliches Angebot.
           </p>
+          {festive && (
+            <div className="mb-5 border-l border-gold/40 pl-4">
+              <p className="flex items-center gap-2 text-xs font-medium uppercase tracking-[0.18em] text-gold-light">
+                <GildedStar size={10} className="shrink-0" />
+                Frohe Weihnachten
+              </p>
+              <p className="mt-1.5 text-sm leading-relaxed">
+                {newYearStarted
+                  ? "Ein gutes neues Jahr"
+                  : "…und einen guten Rutsch ins neue Jahr"}{" "}
+                – wir freuen uns darauf, Ihre Feste {festYear} zu begleiten.
+              </p>
+            </div>
+          )}
           <Link href="/#anfrage" className="btn-gold">
             Angebot anfragen
           </Link>
