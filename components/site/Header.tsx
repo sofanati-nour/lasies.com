@@ -6,10 +6,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-
+import { isChristmas } from "@/libs/season";
+import { FestiveDivider, GildedStar } from "@/components/christmas/Motifs";
 
 export default function Header() {
   const pathname = usePathname();
+  const festive = isChristmas();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -100,7 +102,17 @@ export default function Header() {
             scrolled ? "h-16" : "h-20"
           )}
         >
-          <Link href="/" className="shrink-0" aria-label="Lasies – Startseite">
+          <Link
+            href="/"
+            className="relative shrink-0"
+            aria-label="Lasies – Startseite"
+          >
+            {festive && (
+              <GildedStar
+                size={11}
+                className="pointer-events-none absolute -right-3 top-1 animate-twinkle text-gold-light"
+              />
+            )}
             <Image
               src="/logo.png"
               alt="Lasies"
@@ -186,6 +198,12 @@ export default function Header() {
             </button>
           </div>
         </div>
+        {festive && (
+          <div
+            aria-hidden
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-gold/60 to-berry/70"
+          />
+        )}
       </header>
 
       <dialog
@@ -249,7 +267,12 @@ export default function Header() {
             )}
           </ul>
         </nav>
-        <div className="container-x space-y-4 border-t border-white/10 py-8">
+        <div className="container-x relative space-y-4 border-t border-white/10 py-8">
+          {festive && (
+            <div className="pointer-events-none absolute inset-x-0 top-0 flex -translate-y-1/2 justify-center">
+              <FestiveDivider className="bg-olive-950 px-4 text-gold" />
+            </div>
+          )}
           <Link
             href="/#anfrage"
             onClick={() => navigate("/#anfrage")}

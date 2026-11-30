@@ -20,6 +20,9 @@ const config: Config = {
         },
         gold: { light: "#E5CB82", DEFAULT: "#C9A23A", dark: "#7A5C10" },
         ink: { DEFAULT: "#1C1E19", muted: "#5E6157" },
+        // Christmas accent: a deep cranberry. Use sparingly (berries, one
+        // badge, a thin rule) next to the existing pine/olive and gold.
+        berry: { light: "#B5474E", DEFAULT: "#8E2B32", dark: "#5E1A20" },
       },
       fontFamily: {
         // --font-display-f only holds "F" and "f"; everything else is Fraunces.
@@ -47,12 +50,22 @@ const config: Config = {
           from: { transform: "scale(1.02)" },
           to: { transform: "scale(1.12)" },
         },
+        twinkle: {
+          "0%, 100%": { opacity: "1", transform: "scale(1)" },
+          "50%": { opacity: "0.45", transform: "scale(0.85)" },
+        },
+        sway: {
+          "0%, 100%": { transform: "rotate(-3deg)" },
+          "50%": { transform: "rotate(3deg)" },
+        },
       },
       animation: {
         "fade-up": "fade-up 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both",
         marquee: "marquee 40s linear infinite",
         "hero-fade": "hero-fade 42s linear infinite",
         "ken-burns": "ken-burns 21s ease-out infinite alternate",
+        twinkle: "twinkle 3.2s ease-in-out infinite",
+        sway: "sway 6s ease-in-out infinite",
       },
     },
   },

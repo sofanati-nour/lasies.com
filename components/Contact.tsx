@@ -296,6 +296,10 @@ function PrefillFromLink({ prefill }: { prefill: (text: string) => void }) {
         ? "Ich möchte Mietartikel für meine Veranstaltung anfragen (z. B. Geschirr, Tischdecken, Stehtische, Zelt). Datum und Anzahl Gäste: "
         : anfrage === "personal"
         ? "Ich möchte Service- bzw. Küchenpersonal für meine Veranstaltung anfragen. "
+        : anfrage === "weihnachtsfeier"
+        ? "Ich möchte eine Weihnachtsfeier anfragen. Datum, Ort und Anzahl Gäste: "
+        : anfrage === "silvester"
+        ? "Ich möchte Catering für Silvester anfragen. Ort und Anzahl Gäste: "
         : anfrage === "partner"
         ? "Wir planen regelmäßig Veranstaltungen und interessieren uns für Ihre Partnerkonditionen für Firmen und Vereine. "
         : buffet

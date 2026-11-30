@@ -1,4 +1,5 @@
 import { cn } from "@/libs/utils";
+import { FestiveDivider } from "@/components/christmas/Motifs";
 
 export default function SectionHeading({
   eyebrow,
@@ -6,6 +7,7 @@ export default function SectionHeading({
   intro,
   align = "left",
   tone = "light",
+  festive = false,
   className,
 }: {
   eyebrow: string;
@@ -13,6 +15,8 @@ export default function SectionHeading({
   intro?: React.ReactNode;
   align?: "left" | "center";
   tone?: "light" | "dark";
+  /** Seasonal: adds a small gilded divider under the title. */
+  festive?: boolean;
   className?: string;
 }) {
   return (
@@ -40,6 +44,15 @@ export default function SectionHeading({
       >
         {title}
       </h2>
+      {festive && (
+        <FestiveDivider
+          className={cn(
+            "mt-5",
+            align === "left" && "!justify-start",
+            tone === "dark" ? "text-gold-light" : "text-gold-dark"
+          )}
+        />
+      )}
       {intro && (
         <p
           className={cn(

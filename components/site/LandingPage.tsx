@@ -5,6 +5,8 @@ import { SendContactRequest } from "@/app/actions";
 import Contact from "@/components/Contact";
 import JsonLd from "@/components/JsonLd";
 import PageHero from "@/components/site/PageHero";
+import { FestiveDivider, GildedStar } from "@/components/christmas/Motifs";
+import { isChristmas } from "@/libs/season";
 import {
   getLandingPage,
   occasionPages,
@@ -82,6 +84,7 @@ export default function LandingPage({ page }: { page: LandingPageData }) {
           ...priceFacts.slice(1),
         ]
       : priceFacts;
+  const xmas = isChristmas();
   const crossLinks = page.kind === "town" ? occasionPages : townPages;
 
   return (
@@ -174,6 +177,34 @@ export default function LandingPage({ page }: { page: LandingPageData }) {
                   Menü ansehen
                 </Link>
               </div>
+              {xmas && page.slug === "firmencatering" && (
+                <aside
+                  aria-labelledby="weihnachtsfeier-title"
+                  className="mt-8 rounded-3xl border border-gold/40 bg-olive-900 p-6 text-cream sm:p-7"
+                >
+                  <div className="flex items-center gap-2 text-gold-light">
+                    <GildedStar size={14} className="animate-twinkle" />
+                    <p className="eyebrow !text-gold-light">Weihnachtsfeier</p>
+                  </div>
+                  <h2
+                    id="weihnachtsfeier-title"
+                    className="mt-2 text-balance font-display text-2xl leading-tight"
+                  >
+                    Weihnachtsfeier für Ihr Team
+                  </h2>
+                  <p className="mt-2 leading-relaxed text-cream/80">
+                    Ein festliches Buffet oder feines Fingerfood für den
+                    Jahresabschluss im Betrieb – wir beraten Sie gern
+                    unverbindlich.
+                  </p>
+                  <Link
+                    href="/?anfrage=weihnachtsfeier#anfrage"
+                    className="btn-gold mt-5"
+                  >
+                    Weihnachtsfeier anfragen <ArrowRight size={16} aria-hidden />
+                  </Link>
+                </aside>
+              )}
             </div>
             <div className="relative aspect-[4/3] overflow-hidden rounded-[2rem] shadow-xl shadow-olive-900/10">
               <Image
@@ -307,6 +338,7 @@ export default function LandingPage({ page }: { page: LandingPageData }) {
 
       <section aria-labelledby="faq-title" className="py-14 sm:py-20">
         <div className="container-x mx-auto max-w-3xl">
+          {xmas && <FestiveDivider className="mb-8 text-gold-dark" />}
           <p className="eyebrow">Häufige Fragen</p>
           <h2
             id="faq-title"
