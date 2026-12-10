@@ -8,7 +8,7 @@ import {
   useSyncExternalStore,
 } from "react";
 import Link from "next/link";
-import { GA_LOADER_SRC } from "@/libs/analytics";
+import { GA_LOADER_SRC, isProductionHost } from "@/libs/analytics";
 import { CONSENT_STORAGE_KEY } from "@/libs/consent";
 import { startPostHog, stopPostHog } from "@/app/providers";
 
@@ -21,7 +21,8 @@ type ConsentChoice = "granted" | "denied";
 
 /** Google's script is only loaded once the visitor has agreed. */
 function loadGoogleTag() {
-  if (document.getElementById("gtag-src")) return;
+  // Previews and localhost never report to Google (see libs/analytics.ts).
+  if (!isProductionHost() || document.getElementById("gtag-src")) return;
   const script = document.createElement("script");
   script.id = "gtag-src";
   script.async = true;

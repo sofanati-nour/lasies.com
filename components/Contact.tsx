@@ -11,6 +11,7 @@ import {
   todayInGermany,
 } from "@/libs/types/contactRequest";
 import { site } from "@/libs/site";
+import { trackEvent } from "@/libs/analytics";
 import { cn } from "@/libs/utils";
 
 type FieldName = Exclude<keyof ContactRequestType, "website" | "message">;
@@ -108,6 +109,7 @@ export default function Contact({
         setFailedSends((n) => n + 1);
       } else {
         setConfirmationSent(response?.confirmationSent !== false);
+        trackEvent({ name: "generate_lead", params: { form: "contact" } });
       }
     } catch {
       // Network problem or server crash: keep the entries and offer

@@ -13,7 +13,8 @@ import { consentInitScript } from "@/libs/consent";
 import { businessSchema } from "@/libs/schema";
 import { pageMetadata } from "@/libs/metadata";
 import { site } from "@/libs/site";
-import { ADS_ID, GA_ID } from "@/libs/analytics";
+import { ADS_ID, GA_ID, PRODUCTION_HOST } from "@/libs/analytics";
+import LeadClickTracking from "@/components/LeadClickTracking";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-sans" });
 const fraunces = Fraunces({
@@ -98,8 +99,10 @@ export default function RootLayout({
                 wait_for_update: 500
               });
               gtag('js', new Date());
-              gtag('config', '${ADS_ID}');
-              gtag('config', '${GA_ID}');
+              if (location.hostname === '${PRODUCTION_HOST}') {
+                gtag('config', '${ADS_ID}');
+                gtag('config', '${GA_ID}');
+              }
             `,
           }}
         />
@@ -119,6 +122,7 @@ export default function RootLayout({
           {children}
         </div>
         <Footer />
+        <LeadClickTracking />
         <Analytics />
       </body>
     </html>
