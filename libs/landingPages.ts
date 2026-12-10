@@ -95,7 +95,7 @@ export const landingPages: LandingPage[] = [
           "Front-Cooking am Grill und Steinofen-Pizza direkt bei Ihrer Feier",
           "Geschirr, Tischdecken, Stehtische und Partyzelte zum Mieten",
           "Service- und Küchenpersonal auf Wunsch",
-          "Getränke: Softdrinks, Wasser und Säfte",
+          "Getränke: Softdrinks, Wasser, Säfte und Filterkaffee",
         ],
       },
       {
@@ -131,7 +131,7 @@ export const landingPages: LandingPage[] = [
       {
         question: "Liefern Sie in Calw auch Getränke?",
         answer:
-          "Ja. Für private Feiern, Betriebs- und Firmenfeiern oder Vereinsfeste in Calw bringen wir Softdrinks, Wasser und Säfte mit – passend zu Ihrer Gästezahl, ob 50 oder 200 Personen. Den Preis für die Getränke nennen wir Ihnen in Ihrem persönlichen Angebot.",
+          "Ja. Für private Feiern, Betriebs- und Firmenfeiern oder Vereinsfeste in Calw bringen wir Softdrinks, Wasser, Säfte und Filterkaffee mit – passend zu Ihrer Gästezahl, ob 50 oder 200 Personen. Den Preis für die Getränke nennen wir Ihnen in Ihrem persönlichen Angebot.",
       },
     ],
     related: ["catering-weil-der-stadt", "catering-nagold", "hochzeitscatering", "fingerfood-catering"],
@@ -542,7 +542,7 @@ export const landingPages: LandingPage[] = [
           "Hochzeitsbuffet oder individuell zusammengestelltes Menü",
           "Vegetarisches Buffet und vegetarische Gerichte für Ihre Gäste",
           "Front-Cooking am Grill oder Steinofen-Pizza als Höhepunkt",
-          "Softdrinks, Wasser und Säfte für Ihre Gäste",
+          "Softdrinks, Wasser, Säfte und Filterkaffee für Ihre Gäste",
         ],
       },
       {

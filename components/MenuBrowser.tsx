@@ -228,7 +228,7 @@ function MenuPanel({
           {showPrices
             ? "Alle Preise inkl. gesetzlicher MwSt. "
             : "Preis auf Anfrage: Wir erstellen Ihnen ein individuelles Angebot – abhängig von Gästezahl, Auswahl und gewünschten Leistungen. "}
-          Softdrinks, Wasser und Säfte bringen wir auf Wunsch mit – den Preis nennen wir Ihnen im Angebot.
+          Softdrinks, Wasser, Säfte und Filterkaffee bringen wir auf Wunsch mit – den Preis nennen wir Ihnen im Angebot.
         </p>
 
         <div className="mt-12 flex flex-col items-center justify-between gap-6 rounded-[2rem] bg-olive-900 p-8 text-cream sm:flex-row sm:p-10">

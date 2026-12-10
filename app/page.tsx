@@ -836,7 +836,7 @@ function Buffets() {
           </div>
         </div>
         <p className="mt-4 text-sm text-ink-muted">
-          Softdrinks, Wasser und Säfte bringen wir auf Wunsch mit – den Preis nennen wir Ihnen im Angebot.
+          Softdrinks, Wasser, Säfte und Filterkaffee bringen wir auf Wunsch mit – den Preis nennen wir Ihnen im Angebot.
         </p>
       </div>
     </section>

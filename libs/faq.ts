@@ -52,7 +52,7 @@ export const faq: { question: string; answer: string }[] = [
   {
     question: "Bieten Sie auch Getränke an?",
     answer:
-      "Ja. Softdrinks, Wasser und Säfte bringen wir Ihnen gerne zu Ihrer Feier mit. Nennen Sie uns in Ihrer Anfrage Gästezahl und Wünsche – den Preis für die Getränke finden Sie dann in Ihrem persönlichen Angebot.",
+      "Ja. Softdrinks, Wasser, Säfte und Filterkaffee aus unserer großen Kaffeemaschine bringen wir Ihnen gerne zu Ihrer Feier mit. Nennen Sie uns in Ihrer Anfrage Gästezahl und Wünsche – den Preis für die Getränke finden Sie dann in Ihrem persönlichen Angebot.",
   },
   {
     question: "Wie läuft die Buchung ab und wann ist eine Anzahlung fällig?",
