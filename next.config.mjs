@@ -7,6 +7,13 @@ const nextConfig = {
   async redirects() {
     return [
       {
+        // Bare domain → www (the canonical host), so Google sees one site.
+        source: "/:path*",
+        has: [{ type: "host", value: "lasies.com" }],
+        destination: "https://www.lasies.com/:path*",
+        permanent: true,
+      },
+      {
         // Old, misspelled URL – keep links and rankings working.
         source: "/wichteges-und-wissenswertes",
         destination: "/wichtiges-und-wissenswertes",
