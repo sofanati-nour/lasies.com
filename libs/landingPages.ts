@@ -57,9 +57,9 @@ export const landingPages: LandingPage[] = [
     slug: "catering-calw",
     kind: "town",
     nav: "Catering Calw",
-    title: "Catering & Partyservice Calw | Lasies Catering",
+    title: "Catering, Partyservice & Festservice Calw | Lasies",
     description:
-      "Catering und Partyservice für Calw: Buffets ab 20 Personen, Fingerfood, Front-Cooking und Steinofen-Pizza – aus Bad Liebenzell, rund 10 km entfernt.",
+      "Catering, Partyservice und Festservice für Calw und den Landkreis: Buffets ab 20 Personen, Fingerfood, Front-Cooking und Steinofen-Pizza – aus Bad Liebenzell.",
     eyebrow: "Catering Calw",
     h1: "Catering & Partyservice",
     h1Accent: "in Calw",
@@ -67,8 +67,8 @@ export const landingPages: LandingPage[] = [
       "Buffets, Fingerfood, Front-Cooking und Steinofen-Pizza für Ihre Feier in Calw – frisch zubereitet in unserer Küche im benachbarten Bad Liebenzell-Möttlingen.",
     hero: "buffetFestlich",
     photo: "platten",
-    serviceType: "Catering und Partyservice",
-    areaServed: ["Calw", "Hirsau", "Stammheim", "Althengstett", "Gechingen"],
+    serviceType: "Catering, Partyservice und Festservice",
+    areaServed: ["Calw", "Landkreis Calw", "Hirsau", "Stammheim", "Althengstett", "Gechingen"],
     prefill: "Ich interessiere mich für ein Catering in Calw. ",
     facts: [
       { label: "Entfernung", value: "rund 10 km" },
@@ -78,7 +78,7 @@ export const landingPages: LandingPage[] = [
     ],
     sections: [
       {
-        title: "Ihr Partyservice für Calw und alle Teilorte",
+        title: "Ihr Party- und Festservice für Calw und den Landkreis",
         paragraphs: [
           "Von unserer Küche in Möttlingen sind es rund 10 Kilometer bis in die Calwer Innenstadt. Wir beliefern die Kernstadt ebenso wie Hirsau, Stammheim, Altburg, Heumaden, Wimberg, Alzenberg und Holzbronn – und die Nachbargemeinden Althengstett, Gechingen, Oberreichenbach und Bad Teinach-Zavelstein.",
           `${travel} Den genauen Betrag für Ihren Veranstaltungsort nennen wir Ihnen im Angebot.`,
