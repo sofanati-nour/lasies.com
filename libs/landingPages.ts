@@ -95,6 +95,7 @@ export const landingPages: LandingPage[] = [
           "Front-Cooking am Grill und Steinofen-Pizza direkt bei Ihrer Feier",
           "Geschirr, Tischdecken, Stehtische und Partyzelte zum Mieten",
           "Service- und Küchenpersonal auf Wunsch",
+          "Getränke: Softdrinks, Wasser und Säfte",
         ],
       },
       {
@@ -126,6 +127,11 @@ export const landingPages: LandingPage[] = [
         question: "Können Sie in Calw auch Personal und Geschirr stellen?",
         answer:
           "Ja. Servicepersonal kostet 35,00\u00A0€ und Küchenpersonal 40,00\u00A0€ pro Person und Stunde. Ein Gedeck aus Speiseteller, Beilagenteller, Glas, Gabel und Messer mieten Sie für 3,25\u00A0€ inklusive Reinigung, einen Stehtisch für 15,00\u00A0€.",
+      },
+      {
+        question: "Liefern Sie in Calw auch Getränke?",
+        answer:
+          "Ja. Für private Feiern, Betriebs- und Firmenfeiern oder Vereinsfeste in Calw bringen wir Softdrinks, Wasser und Säfte mit – passend zu Ihrer Gästezahl, ob 50 oder 200 Personen. Den Preis für die Getränke nennen wir Ihnen in Ihrem persönlichen Angebot.",
       },
     ],
     related: ["catering-weil-der-stadt", "catering-nagold", "hochzeitscatering", "fingerfood-catering"],
@@ -536,7 +542,7 @@ export const landingPages: LandingPage[] = [
           "Hochzeitsbuffet oder individuell zusammengestelltes Menü",
           "Vegetarisches Buffet und vegetarische Gerichte für Ihre Gäste",
           "Front-Cooking am Grill oder Steinofen-Pizza als Höhepunkt",
-          "Getränke nach Wunsch",
+          "Softdrinks, Wasser und Säfte für Ihre Gäste",
         ],
       },
       {
