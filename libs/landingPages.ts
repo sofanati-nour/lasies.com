@@ -596,6 +596,89 @@ export const landingPages: LandingPage[] = [
     related: ["fingerfood-catering", "steinofen-pizza-catering", "catering-calw", "catering-nagold"],
   },
   {
+    slug: "catering-konfirmation-kommunion",
+    kind: "occasion",
+    nav: "Konfirmation & Kommunion",
+    title: "Catering Konfirmation & Kommunion | Lasies",
+    description:
+      "Catering für Konfirmation, Kommunion und Firmung in Calw, Leonberg, Pforzheim & Umgebung: Buffets ab 20 Personen, Schlemmerplatten ab 10 Portionen, Getränke.",
+    eyebrow: "Konfirmation & Kommunion",
+    h1: "Catering für Konfirmation",
+    h1Accent: "und Kommunion",
+    intro:
+      "Nach dem Gottesdienst feiern – und keiner muss in der Küche stehen: Wir bringen Buffet, Fingerfood oder Schlemmerplatten zu Ihnen nach Hause, ins Gemeindehaus oder in den gemieteten Saal. Frisch zubereitet in unserer Küche in Bad Liebenzell.",
+    hero: "buffetFestlich",
+    photo: "platten",
+    serviceType: "Catering für Konfirmation und Kommunion",
+    areaServed: ["Bad Liebenzell", "Calw", "Leonberg", "Pforzheim", "Weil der Stadt", "Nagold", "Böblingen", "Sindelfingen", "Großraum Stuttgart"],
+    prefill: "Wir feiern eine Konfirmation/Kommunion und interessieren uns für Ihr Catering. ",
+    facts: [
+      { label: "Buffets", value: "ab 20 Personen" },
+      { label: "Schlemmerplatten", value: "ab 10 Portionen" },
+      { label: "Fingerfood", value: "ab 50 Teilen" },
+      { label: "Getränke", value: "Softdrinks, Säfte, Kaffee" },
+    ],
+    sections: [
+      {
+        title: "Frühzeitig planen lohnt sich",
+        paragraphs: [
+          "Konfirmationen und Kommunionen finden meist an wenigen Sonntagen im Frühjahr statt – oft feiern viele Familien aus derselben Gemeinde am selben Tag. Wer früh anfragt, hat die Wahl beim Termin. Schicken Sie uns Datum, Ort und ungefähre Gästezahl, wir melden uns mit einem persönlichen Angebot.",
+        ],
+      },
+      {
+        title: "Das passende Essen für jede Gästezahl",
+        paragraphs: [
+          "Für die Feier im kleinen Familienkreis eignen sich Schlemmerplatten und unsere Gerichte zum Kombinieren schon ab 10 Portionen. Ab 20 Personen wählen Sie eines unserer Buffets – vom Deftigen Buffet mit schwäbischen Klassikern bis zum Mediterranen oder Vegetarischen Buffet – oder lassen sich ein eigenes Menü zusammenstellen.",
+          "Für den Empfang nach der Kirche oder den Nachmittag stellen Sie sich [Fingerfood](/fingerfood-catering) ab 50 Teilen selbst zusammen; die Preise stehen offen in unserem Menü. Und für die jungen Gäste ist [Pizza frisch aus dem mobilen Steinofen](/steinofen-pizza-catering) ein Höhepunkt.",
+        ],
+        bullets: [
+          "Schlemmerplatten und Gerichte zum Kombinieren ab 10 Portionen",
+          "Deftiges, Grill-, Vegetarisches und Mediterranes Buffet ab 20 Personen",
+          "Suppen ab 20 Portionen",
+          "Fingerfood mit offenen Preisen, ab 50 Teilen",
+          "Softdrinks, Wasser, Säfte und Filterkaffee für Ihre Gäste",
+        ],
+      },
+      {
+        title: "Geschirr und Personal auf Wunsch",
+        paragraphs: [
+          "Im Gemeindehaus oder Vereinsheim fehlt oft das passende Geschirr. Ein Gedeck aus Speiseteller, Beilagenteller, Glas, Gabel und Messer mieten Sie bei uns für 3,25 € inklusive Reinigung, Stehtische für 15,00 €. Auf Wunsch übernimmt unser Servicepersonal die Bewirtung (35,00 € pro Person und Stunde) – so können Sie sich ganz Ihrem Kind und Ihren Gästen widmen.",
+          `${travel} Den genauen Betrag für Ihren Veranstaltungsort nennen wir Ihnen im Angebot.`,
+        ],
+      },
+    ],
+    buffets: ["Schlemmerplatten", "Deftiges Buffet", "Vegetarisches Buffet", "Mediterranes Buffet", "Fingerfood"],
+    reviewAuthors: ["Biggi", "Sascha", "Jens B."],
+    faq: [
+      {
+        question: "Ab wie vielen Gästen liefern Sie zur Konfirmation oder Kommunion?",
+        answer:
+          "Schlemmerplatten und Gerichte zum Kombinieren gibt es ab 10 Portionen, Suppen ab 20 Portionen und unsere Buffets ab 20 Personen (das Gourmetreise-Buffet ab 30). Fingerfood bestellen Sie ab 50 Teilen, mindestens 10 Teile pro Sorte.",
+      },
+      {
+        question: "Wann sollten wir das Catering anfragen?",
+        answer:
+          "So früh wie möglich. Konfirmationen und Kommunionen fallen auf wenige Sonntage im Frühjahr, deshalb sind diese Termine schnell gefragt. Gästezahl und Speisen können Sie später noch anpassen – bis spätestens 7 Werktage vor der Lieferung.",
+      },
+      {
+        question: "Liefern Sie auch Getränke?",
+        answer:
+          "Ja. Softdrinks, Wasser, Säfte und Filterkaffee aus unserer großen Kaffeemaschine bringen wir gerne mit. Den Preis für die Getränke nennen wir Ihnen in Ihrem persönlichen Angebot.",
+      },
+      {
+        question: "Liefern Sie auch ins Gemeindehaus oder in einen Saal?",
+        answer:
+          "Ja. Wir liefern zu Ihnen nach Hause, ins Gemeindehaus, Vereinsheim oder in den gemieteten Saal – in Calw, Leonberg, Weil der Stadt, Pforzheim, Nagold, Böblingen, Sindelfingen und im Großraum Stuttgart. Für die Anfahrt berechnen wir 0,60 € pro Kilometer.",
+      },
+      {
+        question: "Was kostet das Catering für eine Konfirmation?",
+        answer:
+          "Das hängt von Gästezahl, Auswahl und gewünschten Leistungen ab – wir erstellen Ihnen ein persönliches Angebot. Feste Preise finden Sie für Fingerfood im Menü sowie für Servicepersonal (35,00 € pro Person und Stunde) und Mietgeschirr (Gedeck 3,25 €). Neukunden erhalten 50 € Rabatt auf ihren ersten Auftrag ab 1.000 €.",
+      },
+    ],
+    related: ["fingerfood-catering", "steinofen-pizza-catering", "hochzeitscatering", "catering-calw"],
+  },
+  {
     slug: "firmencatering",
     kind: "occasion",
     nav: "Firmencatering",
